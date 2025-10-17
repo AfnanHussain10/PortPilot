@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+typer
+tinydb
+psutil
+docker
+smolagents
+smolagents[litellm]
+ollama
+requests
+pytest
