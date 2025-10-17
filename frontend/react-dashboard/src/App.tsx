@@ -192,17 +192,42 @@ function App() {
               )}
             </div>
             <div className="quick-actions">
+              {/* Refresh */}
               <button className="quick-action-btn" onClick={fetchPorts}>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                  <path d="M23 4V10H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M20.49 15A9 9 0 1 1 5.64 5.64L23 23" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {/* Smooth circular refresh icon */}
+                  <path d="M21 2v6h-6" />
+                  <path d="M21 13a9 9 0 1 1-2.64-6.36L21 8" />
                 </svg>
                 Refresh
               </button>
+
+              {/* Scan */}
               <button className="quick-action-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                  <path d="M3 6H21L19 20H5L3 6Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <path d="M8 6V4A2 2 0 0 1 10 2H14A2 2 0 0 1 16 4V6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  {/* Refined scan icon */}
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
                 </svg>
                 Scan All
               </button>
@@ -214,78 +239,92 @@ function App() {
         <div className="tab-content">
           {activeTab === 'overview' && (
             <div className="overview-grid">
-              <div className="stats-grid">
-                <div className="stat-card">
-                  <div className="stat-icon ports">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                      <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
-                      <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" strokeWidth="2"/>
-                    </svg>
+              <div className="stats-section">
+                <div className="stats-grid">
+                  <div className="stat-card">
+                    <div className="stat-icon ports">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
+                        <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" strokeWidth="2"/>
+                      </svg>
+                    </div>
+                    <div className="stat-content">
+                      <div className="stat-value">{ports.length}</div>
+                      <div className="stat-label">Active Ports</div>
+                    </div>
                   </div>
-                  <div className="stat-content">
-                    <div className="stat-value">{ports.length}</div>
-                    <div className="stat-label">Active Ports</div>
+                  <div className="stat-card">
+                    <div className="stat-icon docker">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </div>
+                    <div className="stat-content">
+                      <div className="stat-value">{containers.length}</div>
+                      <div className="stat-label">Docker Containers</div>
+                    </div>
                   </div>
-                </div>
-                <div className="stat-card">
-                  <div className="stat-icon docker">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                      <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
+                  <div className="stat-card">
+                    <div className="stat-icon conflicts">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 9V13M12 17H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </div>
+                    <div className="stat-content">
+                      <div className="stat-value">{conflicts.length}</div>
+                      <div className="stat-label">Conflicts</div>
+                    </div>
                   </div>
-                  <div className="stat-content">
-                    <div className="stat-value">{containers.length}</div>
-                    <div className="stat-label">Docker Containers</div>
-                  </div>
-                </div>
-                <div className="stat-card">
-                  <div className="stat-icon conflicts">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                      <path d="M12 9V13M12 17H12.01M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </div>
-                  <div className="stat-content">
-                    <div className="stat-value">{conflicts.length}</div>
-                    <div className="stat-label">Conflicts</div>
-                  </div>
-                </div>
-                <div className="stat-card">
-                  <div className="stat-icon folders">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                      <path d="M22 19A2 2 0 0 1 20 21H4A2 2 0 0 1 2 19V5A2 2 0 0 1 4 3H9L11 5H20A2 2 0 0 1 22 7V19Z" stroke="currentColor" strokeWidth="2"/>
-                    </svg>
-                  </div>
-                  <div className="stat-content">
-                    <div className="stat-value">{selectedFolders.length}</div>
-                    <div className="stat-label">Tracked Folders</div>
+                  <div className="stat-card">
+                    <div className="stat-icon folders">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                        <path d="M22 19A2 2 0 0 1 20 21H4A2 2 0 0 1 2 19V5A2 2 0 0 1 4 3H9L11 5H20A2 2 0 0 1 22 7V19Z" stroke="currentColor" strokeWidth="2"/>
+                      </svg>
+                    </div>
+                    <div className="stat-content">
+                      <div className="stat-value">{selectedFolders.length}</div>
+                      <div className="stat-label">Tracked Folders</div>
+                    </div>
                   </div>
                 </div>
               </div>
               
-              <div className="recent-activity">
-                <h3>Recent Activity</h3>
-                <div className="activity-list">
-                  <div className="activity-item">
-                    <div className="activity-icon">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                        <path d="M23 4V10H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        <path d="M20.49 15A9 9 0 1 1 5.64 5.64L23 23" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
+              <div className="activity-section">
+                <div className="recent-activity">
+                  <h3>Recent Activity</h3>
+                  <div className="activity-list">
+                    <div className="activity-item">
+                      <div className="activity-icon">
+                        <svg
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <circle cx="12" cy="12" r="9" opacity="0.25" />
+                          <path d="M12 3a9 9 0 0 1 9 9" />
+                          <polyline points="12 7 12 12 15 15" />
+                        </svg>
+                      </div>
+                      <div className="activity-content">
+                        <div className="activity-text">Port scan completed</div>
+                        <div className="activity-time">2 minutes ago</div>
+                      </div>
                     </div>
-                    <div className="activity-content">
-                      <div className="activity-text">Port scan completed</div>
-                      <div className="activity-time">2 minutes ago</div>
-                    </div>
-                  </div>
-                  <div className="activity-item">
-                    <div className="activity-icon">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </div>
-                    <div className="activity-content">
-                      <div className="activity-text">Docker containers refreshed</div>
-                      <div className="activity-time">5 minutes ago</div>
+                    <div className="activity-item">
+                      <div className="activity-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                          <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </div>
+                      <div className="activity-content">
+                        <div className="activity-text">Docker containers refreshed</div>
+                        <div className="activity-time">5 minutes ago</div>
+                      </div>
                     </div>
                   </div>
                 </div>
