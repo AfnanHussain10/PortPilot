@@ -101,7 +101,7 @@ body {
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
 }
 
@@ -114,6 +114,29 @@ body {
   color: #ffffff;
   background: rgba(59, 130, 246, 0.1);
   border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+  animation: slideInTab 0.3s ease-out;
+}
+
+@keyframes slideInTab {
+  from {
+    width: 0%;
+    opacity: 0;
+  }
+  to {
+    width: 60%;
+    opacity: 1;
+  }
 }
 
 .tab svg {
@@ -225,7 +248,7 @@ body {
   border-radius: 12px;
   color: #ffffff;
   font-size: 0.875rem;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .search-input:focus {
@@ -233,6 +256,7 @@ body {
   border-color: #3b82f6;
   background: rgba(255, 255, 255, 0.08);
   box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  transform: translateY(-2px);
 }
 
 .search-input::placeholder {
@@ -319,7 +343,13 @@ body {
   position: relative;
   overflow: hidden;
   min-height: 100px;
+  animation: fadeInUp 0.5s ease-out backwards;
 }
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
 
 .stat-card::before {
   content: '';
@@ -464,6 +494,7 @@ body {
   overflow: hidden;
   height: fit-content;
   transition: all 0.3s ease;
+  animation: fadeInUp 0.5s ease-out 0.5s backwards;
 }
 
 .recent-activity:hover {
@@ -518,7 +549,13 @@ body {
   border-radius: 8px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
+  animation: fadeInLeft 0.4s ease-out backwards;
 }
+
+.activity-item:nth-child(1) { animation-delay: 0.6s; }
+.activity-item:nth-child(2) { animation-delay: 0.7s; }
+.activity-item:nth-child(3) { animation-delay: 0.8s; }
+.activity-item:nth-child(4) { animation-delay: 0.9s; }
 
 .activity-item:hover {
   background: rgba(255, 255, 255, 0.08);
@@ -580,6 +617,8 @@ body {
   z-index: 999;
   display: flex;
   flex-direction: column;
+  animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.3);
 }
 
 .ai-agent-header {
@@ -624,6 +663,7 @@ body {
   flex-direction: column;
   padding: 1.5rem;
   gap: 1.5rem;
+  animation: fadeInUp 0.4s ease-out 0.2s backwards;
 }
 
 .ai-suggestions h4 {
@@ -650,13 +690,20 @@ body {
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: scaleIn 0.3s ease-out backwards;
 }
+
+.suggestion-chip:nth-child(1) { animation-delay: 0.3s; }
+.suggestion-chip:nth-child(2) { animation-delay: 0.4s; }
+.suggestion-chip:nth-child(3) { animation-delay: 0.5s; }
+.suggestion-chip:nth-child(4) { animation-delay: 0.6s; }
 
 .suggestion-chip:hover {
   background: rgba(59, 130, 246, 0.2);
   color: #93c5fd;
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
 }
 
 .ai-chat {
@@ -672,6 +719,7 @@ body {
 
 .chat-message {
   margin-bottom: 1rem;
+  animation: fadeInUp 0.4s ease-out 0.7s backwards;
 }
 
 .chat-message.ai .message-content {
@@ -749,7 +797,7 @@ body {
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
@@ -757,10 +805,32 @@ body {
   }
 }
 
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @keyframes slideInRight {
   from {
     opacity: 0;
-    transform: translateX(20px);
+    transform: translateX(100%);
   }
   to {
     opacity: 1;
@@ -853,6 +923,7 @@ body {
   border-radius: 16px;
   overflow: hidden;
   width: 100%;
+  animation: fadeInUp 0.5s ease-out backwards;
 }
 
 .table-header {
@@ -970,12 +1041,13 @@ body {
 }
 
 .table-row {
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
 }
 
 .table-row:hover {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateX(2px);
 }
 
 .table-row.selected {
@@ -1151,7 +1223,7 @@ body {
   font-size: 0.75rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border: 1px solid;
 }
 
@@ -1164,7 +1236,8 @@ body {
 .action-btn.danger:hover {
   background: rgba(239, 68, 68, 0.2);
   color: #fca5a5;
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
 }
 
 .action-btn.success {
@@ -1176,7 +1249,8 @@ body {
 .action-btn.success:hover {
   background: rgba(16, 185, 129, 0.2);
   color: #6ee7b7;
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
 }
 
 .action-btn.secondary {
@@ -1200,7 +1274,8 @@ body {
 .action-btn.info:hover {
   background: rgba(59, 130, 246, 0.2);
   color: #93c5fd;
-  transform: translateY(-1px);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
 }
 
 /* Empty State */
